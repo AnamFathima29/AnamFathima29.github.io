@@ -1,71 +1,73 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>Secure Login</title>
+<title>Avengers Doomsday Countdown</title>
 
 <style>
+
 body{
-  background:black;
-  color:#00ff00;
-  font-family:monospace;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  height:100vh;
+background:black;
+color:white;
+font-family:Arial;
+text-align:center;
+padding-top:120px;
+background-image:radial-gradient(circle,#111,#000);
 }
 
-.box{
-  text-align:center;
-  border:1px solid #00ff00;
-  padding:40px;
+h1{
+font-size:50px;
+color:#ff0000;
+text-shadow:0 0 20px red;
+letter-spacing:3px;
 }
 
-input{
-  background:black;
-  border:1px solid #00ff00;
-  color:#00ff00;
-  padding:8px;
-  margin-top:10px;
+#timer{
+font-size:45px;
+margin-top:30px;
+color:#ffffff;
+text-shadow:0 0 10px #ff0000;
 }
 
-button{
-  background:black;
-  border:1px solid #00ff00;
-  color:#00ff00;
-  padding:8px 15px;
-  margin-top:10px;
-  cursor:pointer;
+.subtitle{
+color:#aaa;
+margin-top:10px;
 }
 
-button:hover{
-  background:#003300;
-}
 </style>
 </head>
 
 <body>
 
-<div class="box">
-<h2>SECURE TERMINAL</h2>
-<p>Enter Password</p>
+<h1>AVENGERS: DOOMSDAY</h1>
 
-<input type="password" id="pass">
-<br>
-<button onclick="check()">Login</button>
+<p class="subtitle">Trailer Countdown</p>
 
-<p id="message"></p>
-</div>
+<div id="timer"></div>
 
 <script>
-function check(){
-  let password = document.getElementById("pass").value;
 
-  if(password === "hack123"){
-    document.getElementById("message").innerHTML = "✔ ACCESS GRANTED";
-  }else{
-    document.getElementById("message").innerHTML = "✖ ACCESS DENIED";
-  }
+let releaseDate = new Date("December 18, 2026 00:00:00").getTime();
+
+let x = setInterval(function(){
+
+let now = new Date().getTime();
+let distance = releaseDate - now;
+
+let days = Math.floor(distance / (1000*60*60*24));
+let hours = Math.floor((distance % (1000*60*60*24)) / (1000*60*60));
+let minutes = Math.floor((distance % (1000*60*60)) / (1000*60));
+let seconds = Math.floor((distance % (1000*60)) / 1000);
+
+document.getElementById("timer").innerHTML =
+days + "d : " + hours + "h : " + minutes + "m : " + seconds + "s";
+
+if(distance < 0){
+clearInterval(x);
+document.getElementById("timer").innerHTML = "THE TRAILER HAS ARRIVED";
 }
+
+},1000);
+
 </script>
 
 </body>
