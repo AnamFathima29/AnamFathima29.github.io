@@ -1,67 +1,65 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>My Cool Website</title>
+<title>Terminal</title>
 
 <style>
 body{
-  margin:0;
-  height:100vh;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  font-family:Arial;
-  color:white;
-  background:linear-gradient(-45deg,#ff6b6b,#6b9cff,#6bff95,#c96bff);
-  background-size:400% 400%;
-  animation:gradientMove 8s infinite;
+  background:black;
+  color:#00ff00;
+  font-family:monospace;
+  padding:20px;
 }
 
-@keyframes gradientMove{
-  0%{background-position:0% 50%;}
-  50%{background-position:100% 50%;}
-  100%{background-position:0% 50%;}
+#terminal{
+  white-space:pre-line;
+  font-size:18px;
 }
 
-.box{
-  text-align:center;
-  padding:40px;
-  border-radius:15px;
-  background:rgba(0,0,0,0.3);
-  backdrop-filter:blur(5px);
-  animation:float 3s ease-in-out infinite;
+.cursor{
+  display:inline-block;
+  width:10px;
+  background:#00ff00;
+  animation:blink 1s infinite;
 }
 
-@keyframes float{
-  0%{transform:translateY(0px);}
-  50%{transform:translateY(-15px);}
-  100%{transform:translateY(0px);}
-}
-
-button{
-  padding:10px 20px;
-  border:none;
-  border-radius:10px;
-  font-size:16px;
-  cursor:pointer;
-}
-
-button:hover{
-  transform:scale(1.1);
+@keyframes blink{
+  0%{opacity:1;}
+  50%{opacity:0;}
+  100%{opacity:1;}
 }
 </style>
 </head>
 
 <body>
 
-<div class="box">
-<h1>✨ Welcome ✨</h1>
-<p>This is my animated website!</p>
+<div id="terminal"></div><span class="cursor"></span>
 
-<button onclick="alert('You clicked the magic button!')">
-Magic Button
-</button>
-</div>
+<script>
+
+let text = `
+> Initializing system...
+> Accessing secure server...
+> Bypassing firewall...
+> Access granted ✔
+> Welcome to AnamFathima29's website
+> Loading projects...
+> Done.
+`;
+
+let i = 0;
+
+function type(){
+  if(i < text.length){
+    document.getElementById("terminal").innerHTML += text.charAt(i);
+    i++;
+    setTimeout(type,40);
+  }
+}
+
+type();
+
+</script>
 
 </body>
 </html>
