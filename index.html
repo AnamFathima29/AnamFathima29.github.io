@@ -1,12 +1,67 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <title>My First Website</title>
+<title>My Cool Website</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family:Arial;
+  color:white;
+  background:linear-gradient(-45deg,#ff6b6b,#6b9cff,#6bff95,#c96bff);
+  background-size:400% 400%;
+  animation:gradientMove 8s infinite;
+}
+
+@keyframes gradientMove{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+
+.box{
+  text-align:center;
+  padding:40px;
+  border-radius:15px;
+  background:rgba(0,0,0,0.3);
+  backdrop-filter:blur(5px);
+  animation:float 3s ease-in-out infinite;
+}
+
+@keyframes float{
+  0%{transform:translateY(0px);}
+  50%{transform:translateY(-15px);}
+  100%{transform:translateY(0px);}
+}
+
+button{
+  padding:10px 20px;
+  border:none;
+  border-radius:10px;
+  font-size:16px;
+  cursor:pointer;
+}
+
+button:hover{
+  transform:scale(1.1);
+}
+</style>
 </head>
+
 <body>
 
-<h1>Hello! 👋</h1>
-<p>This is my first website using GitHub Pages.</p>
+<div class="box">
+<h1>✨ Welcome ✨</h1>
+<p>This is my animated website!</p>
+
+<button onclick="alert('You clicked the magic button!')">
+Magic Button
+</button>
+</div>
 
 </body>
 </html>
