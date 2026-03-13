@@ -1,64 +1,71 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>Terminal</title>
+<title>Secure Login</title>
 
 <style>
 body{
   background:black;
   color:#00ff00;
   font-family:monospace;
-  padding:20px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
 }
 
-#terminal{
-  white-space:pre-line;
-  font-size:18px;
+.box{
+  text-align:center;
+  border:1px solid #00ff00;
+  padding:40px;
 }
 
-.cursor{
-  display:inline-block;
-  width:10px;
-  background:#00ff00;
-  animation:blink 1s infinite;
+input{
+  background:black;
+  border:1px solid #00ff00;
+  color:#00ff00;
+  padding:8px;
+  margin-top:10px;
 }
 
-@keyframes blink{
-  0%{opacity:1;}
-  50%{opacity:0;}
-  100%{opacity:1;}
+button{
+  background:black;
+  border:1px solid #00ff00;
+  color:#00ff00;
+  padding:8px 15px;
+  margin-top:10px;
+  cursor:pointer;
+}
+
+button:hover{
+  background:#003300;
 }
 </style>
 </head>
 
 <body>
 
-<div id="terminal"></div><span class="cursor"></span>
+<div class="box">
+<h2>SECURE TERMINAL</h2>
+<p>Enter Password</p>
+
+<input type="password" id="pass">
+<br>
+<button onclick="check()">Login</button>
+
+<p id="message"></p>
+</div>
 
 <script>
+function check(){
+  let password = document.getElementById("pass").value;
 
-let text = `
-> Initializing system...
-> Accessing secure server...
-> Bypassing firewall...
-> Access granted ✔
-> Welcome to AnamFathima29's website
-> Loading projects...
-> Done.
-`;
-
-let i = 0;
-
-function type(){
-  if(i < text.length){
-    document.getElementById("terminal").innerHTML += text.charAt(i);
-    i++;
-    setTimeout(type,40);
+  if(password === "hack123"){
+    document.getElementById("message").innerHTML = "✔ ACCESS GRANTED";
+  }else{
+    document.getElementById("message").innerHTML = "✖ ACCESS DENIED";
   }
 }
-
-type();
-
 </script>
 
 </body>
