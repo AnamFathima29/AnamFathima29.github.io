@@ -6,31 +6,65 @@
 <style>
 
 body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
 background:black;
 color:white;
 font-family:Arial;
-text-align:center;
-padding-top:120px;
-background-image:radial-gradient(circle,#111,#000);
+overflow:hidden;
 }
 
+/* cosmic moving background */
+
+body::before{
+content:"";
+position:fixed;
+width:200%;
+height:200%;
+background:
+radial-gradient(white 1px, transparent 1px),
+radial-gradient(white 1px, transparent 1px);
+background-size:50px 50px;
+animation:stars 60s linear infinite;
+opacity:0.3;
+}
+
+@keyframes stars{
+from{transform:translateY(0);}
+to{transform:translateY(-1000px);}
+}
+
+/* title animation */
+
 h1{
-font-size:50px;
+font-size:60px;
 color:#ff0000;
-text-shadow:0 0 20px red;
-letter-spacing:3px;
+text-shadow:
+0 0 10px red,
+0 0 20px red,
+0 0 40px red;
+animation:glow 2s infinite alternate;
+letter-spacing:4px;
+}
+
+@keyframes glow{
+from{text-shadow:0 0 10px red;}
+to{text-shadow:0 0 40px red;}
 }
 
 #timer{
-font-size:45px;
-margin-top:30px;
-color:#ffffff;
-text-shadow:0 0 10px #ff0000;
+font-size:40px;
+margin-top:20px;
+text-shadow:0 0 15px white;
 }
 
-.subtitle{
-color:#aaa;
-margin-top:10px;
+#trailer{
+display:none;
+margin-top:30px;
 }
 
 </style>
@@ -40,9 +74,16 @@ margin-top:10px;
 
 <h1>AVENGERS: DOOMSDAY</h1>
 
-<p class="subtitle">Trailer Countdown</p>
-
 <div id="timer"></div>
+
+<div id="trailer">
+<iframe width="560" height="315"
+src="https://www.youtube.com/embed/dQw4w9WgXcQ"
+title="Trailer"
+frameborder="0"
+allowfullscreen>
+</iframe>
+</div>
 
 <script>
 
@@ -53,17 +94,18 @@ let x = setInterval(function(){
 let now = new Date().getTime();
 let distance = releaseDate - now;
 
-let days = Math.floor(distance / (1000*60*60*24));
-let hours = Math.floor((distance % (1000*60*60*24)) / (1000*60*60));
-let minutes = Math.floor((distance % (1000*60*60)) / (1000*60));
-let seconds = Math.floor((distance % (1000*60)) / 1000);
+let days = Math.floor(distance/(1000*60*60*24));
+let hours = Math.floor((distance%(1000*60*60*24))/(1000*60*60));
+let minutes = Math.floor((distance%(1000*60*60))/(1000*60));
+let seconds = Math.floor((distance%(1000*60))/1000);
 
 document.getElementById("timer").innerHTML =
-days + "d : " + hours + "h : " + minutes + "m : " + seconds + "s";
+days+"d "+hours+"h "+minutes+"m "+seconds+"s";
 
 if(distance < 0){
 clearInterval(x);
-document.getElementById("timer").innerHTML = "THE TRAILER HAS ARRIVED";
+document.getElementById("timer").innerHTML="TRAILER RELEASED";
+document.getElementById("trailer").style.display="block";
 }
 
 },1000);
